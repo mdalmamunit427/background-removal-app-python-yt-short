@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Background Remover</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; background: #f4f4f9; padding: 50px; }
+        .container { background: white; max-width: 800px; margin: auto; padding: 30px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h1 { color: #333; }
+        
+        /* Form Styling */
+        input[type="file"] { margin: 20px 0; padding: 10px; border: 2px dashed #ccc; width: 80%; }
+        
+        button { 
+            background: #007bff; color: white; border: none; padding: 12px 25px; 
+            font-size: 16px; cursor: pointer; border-radius: 5px; transition: 0.3s;
+        }
+        button:hover { background: #0056b3; }
+        button:disabled { background: #ccc; cursor: not-allowed; }
+
+        /* --- SPINNER CSS --- */
+        .loader-container {
+            display: none; /* Hidden by default */
+            margin-top: 20px;
+        }
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #007bff;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        
+        /* Result Section */
+        .result-section { display: flex; justify-content: space-around; margin-top: 30px; flex-wrap: wrap; }
+        .image-box { width: 45%; }
+        img { max-width: 100%; border-radius: 5px; border: 1px solid #ddd; }
+        .download-btn { display: inline-block; margin-top: 15px; padding: 10px 20px; background: #28a745; color: white; text-decoration: none; border-radius: 5px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>AI Background Remover</h1>
+        <p>Upload an image to remove the background automatically.</p>
+
+        <form id="uploadForm" method="post" enctype="multipart/form-data">
+            <input type="file" name="file" accept="image/*" required>
+            <br>
+            <button type="submit" id="submitBtn">Remove Background</button>
+        </form>
+
+        <div class="loader-container" id="loader">
+            <div class="spinner"></div>
+            <p>Processing... this may take a few seconds.</p>
+        </div>
+
+        {% if result_image %}
+        <div class="result-section">
+            <div class="image-box">
+                <h3>Original</h3>
+                <img src="{{ original_image }}" alt="Original">
+            </div>
+            <div class="image-box">
+                <h3>Result</h3>
+                <div style="background-image: linear-gradient(45deg, #ccc 25%, transparent 25%), linear-gradient(-45deg, #ccc 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #ccc 75%), linear-gradient(-45deg, transparent 75%, #ccc 75%); background-size: 20px 20px; background-position: 0 0, 0 10px, 10px -10px, -10px 0px;">
+                    <img src="{{ result_image }}" alt="Result">
+                </div>
+                <br>
+                <a href="{{ result_image }}" download class="download-btn">Download Image</a>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <script>
+        const form = document.getElementById('uploadForm');
+        const loader = document.getElementById('loader');
+        const submitBtn = document.getElementById('submitBtn');
+
+        form.addEventListener('submit', function() {
+            // 1. Show the spinner div
+            loader.style.display = 'block';
+            
+            // 2. Disable button to prevent double-clicks
+            submitBtn.disabled = true;
+            submitBtn.innerText = 'Removing Background...';
+        });
+    </script>
+
+</body>
+</html>
