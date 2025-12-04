@@ -1,0 +1,42 @@
+# Virtual Environment
+venv/
+env/
+ENV/
+.venv
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Flask
+instance/
+.webassets-cache
+
+# Environment variables
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Uploads (optional - you may want to keep some sample images)
+# static/uploads/*
+# But keep the directory structure
+!static/uploads/.gitkeep
+
+# Model files (rembg downloads models automatically)
+*.onnx
+*.pth
+*.pt
+
