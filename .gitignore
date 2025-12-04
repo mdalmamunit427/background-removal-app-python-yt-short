@@ -30,11 +30,6 @@ instance/
 .DS_Store
 Thumbs.db
 
-# Uploads (optional - you may want to keep some sample images)
-# static/uploads/*
-# But keep the directory structure
-!static/uploads/.gitkeep
-
 # Model files (rembg downloads models automatically)
 *.onnx
 *.pth
